@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - LuxeStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        LUXESTORE
+        <span id="aboutToggle" onclick="toggleAbout()">About Us</span>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="javascript:void(0)" id="cartToggle" onclick="toggleCart()">Carts (<span id="cartCount">0</span>)</a>
+    </nav>
+</header>
+
+<div id="cartOverlay" class="cart-overlay hidden">
+    <div class="cart-box">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+            <div class="cart-actions">
+                <button class="cart-clear" onclick="clearCart()">Clear Cart</button>
+                <a href="buy.html" class="cart-buy-btn">Buy</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section class="page-section">
+        <h1 class="page-title">Our Products</h1>
+        <div class="grid-container">
+            <a href="detail.html?id=luxury-watch" class="card">
+                <img src="https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg" alt="Luxury Watch">
+                <h3>Luxury Watch</h3>
+                <p>$199</p>
+            </a>
+<a href="detail.html?id=leather-bag" class="card">
+                <img src="https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg" alt="Leather Bag">
+                <h3>Leather Bag</h3>
+                <p>$249</p>
+            </a>
+<a href="detail.html?id=gold-ring" class="card">
+                <img src="https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg" alt="Gold Ring">
+                <h3>Gold Ring</h3>
+                <p>$349</p>
+            </a>
+<a href="detail.html?id=silk-scarf" class="card">
+                <img src="https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg" alt="Silk Scarf">
+                <h3>Silk Scarf</h3>
+                <p>$89</p>
+            </a>
+<a href="detail.html?id=diamond-earrings" class="card">
+                <img src="https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg" alt="Diamond Earrings">
+                <h3>Diamond Earrings</h3>
+                <p>$499</p>
+            </a>
+<a href="detail.html?id=perfume-collection" class="card">
+                <img src="https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg" alt="Perfume Collection">
+                <h3>Perfume Collection</h3>
+                <p>$159</p>
+            </a>
+<a href="detail.html?id=cashmere-sweater" class="card">
+                <img src="https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg" alt="Cashmere Sweater">
+                <h3>Cashmere Sweater</h3>
+                <p>$279</p>
+            </a>
+<a href="detail.html?id=sunglasses" class="card">
+                <img src="https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg" alt="Designer Sunglasses">
+                <h3>Designer Sunglasses</h3>
+                <p>$189</p>
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 LuxeStore. All rights reserved.</p>
+</footer>
+<script src="cart.js"></script>
+</body>
+</html>

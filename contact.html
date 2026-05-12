@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - LuxeStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        LUXESTORE
+        <span id="aboutToggle" onclick="toggleAbout()">About Us</span>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="javascript:void(0)" id="cartToggle" onclick="toggleCart()">Carts (<span id="cartCount">0</span>)</a>
+    </nav>
+</header>
+
+<div id="cartOverlay" class="cart-overlay hidden">
+    <div class="cart-box">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+            <div class="cart-actions">
+                <button class="cart-clear" onclick="clearCart()">Clear Cart</button>
+                <a href="buy.html" class="cart-buy-btn">Buy</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section class="page-section">
+        <h1 class="page-title">Contact Us</h1>
+        <form class="contact-form" onsubmit="handleContact(event)">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="contactName" placeholder="Your name" maxlength="100" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="contactEmail" placeholder="your@email.com" maxlength="255" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea id="contactMessage" placeholder="Your message..." rows="5" maxlength="1000" required></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+        </form>
+        <div id="toast" class="toast"></div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 LuxeStore. All rights reserved.</p>
+</footer>
+
+<script>
+function handleContact(e) {
+    e.preventDefault();
+    var name = document.getElementById("contactName").value.trim();
+    var email = document.getElementById("contactEmail").value.trim();
+    var msg = document.getElementById("contactMessage").value.trim();
+    if (!name || !email || !msg) {
+        showToast("Please fill in all fields.", true);
+        return;
+    }
+    showToast("Message Sent! We'll get back to you soon.");
+    document.getElementById("contactName").value = "";
+    document.getElementById("contactEmail").value = "";
+    document.getElementById("contactMessage").value = "";
+}
+
+function showToast(text, isError) {
+    var t = document.getElementById("toast");
+    t.textContent = text;
+    t.className = "toast show" + (isError ? " error" : "");
+    setTimeout(function() { t.className = "toast"; }, 3000);
+}
+</script>
+<script src="cart.js"></script>
+</body>
+</html>

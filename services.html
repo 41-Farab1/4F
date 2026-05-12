@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - LuxeStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        LUXESTORE
+        <span id="aboutToggle" onclick="toggleAbout()">About Us</span>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="javascript:void(0)" id="cartToggle" onclick="toggleCart()">Carts (<span id="cartCount">0</span>)</a>
+    </nav>
+</header>
+
+<div id="cartOverlay" class="cart-overlay hidden">
+    <div class="cart-box">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+            <div class="cart-actions">
+                <button class="cart-clear" onclick="clearCart()">Clear Cart</button>
+                <a href="buy.html" class="cart-buy-btn">Buy</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section class="page-section">
+        <h1 class="page-title">Our Services</h1>
+        <div class="grid-container">
+            <a href="detail.html?id=web-design" class="card">
+                <img src="https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg" alt="Web Design">
+                <h3>Web Design</h3>
+                <p>$99</p>
+            </a>
+<a href="detail.html?id=seo-optimization" class="card">
+                <img src="https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg" alt="SEO Optimization">
+                <h3>SEO Optimization</h3>
+                <p>$149</p>
+            </a>
+<a href="detail.html?id=branding" class="card">
+                <img src="https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg" alt="Branding">
+                <h3>Branding</h3>
+                <p>$199</p>
+            </a>
+<a href="detail.html?id=social-media-marketing" class="card">
+                <img src="https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg" alt="Social Media Marketing">
+                <h3>Social Media Marketing</h3>
+                <p>$129</p>
+            </a>
+<a href="detail.html?id=content-writing" class="card">
+                <img src="https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg" alt="Content Writing">
+                <h3>Content Writing</h3>
+                <p>$79</p>
+            </a>
+<a href="detail.html?id=app-development" class="card">
+                <img src="https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg" alt="App Development">
+                <h3>App Development</h3>
+                <p>$499</p>
+            </a>
+<a href="detail.html?id=photography" class="card">
+                <img src="https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg" alt="Photography">
+                <h3>Photography</h3>
+                <p>$179</p>
+            </a>
+<a href="detail.html?id=video-production" class="card">
+                <img src="https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg" alt="Video Production">
+                <h3>Video Production</h3>
+                <p>$299</p>
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 LuxeStore. All rights reserved.</p>
+</footer>
+<script src="cart.js"></script>
+</body>
+</html>

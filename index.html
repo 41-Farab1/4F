@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        LUXESTORE
+        <span id="aboutToggle" onclick="toggleAbout()">About Us</span>
+    </div>
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="javascript:void(0)" id="cartToggle" onclick="toggleCart()">Carts (<span id="cartCount">0</span>)</a>
+    </nav>
+</header>
+
+<div id="cartOverlay" class="cart-overlay hidden">
+    <div class="cart-box">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+            <div class="cart-actions">
+                <button class="cart-clear" onclick="clearCart()">Clear Cart</button>
+                <a href="buy.html" class="cart-buy-btn">Buy</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section class="hero">
+        <h1>Luxury Redefined</h1>
+        <p>Minimal. Elegant. Premium.</p>
+        <a href="products.html"><button>Shop Now</button></a>
+    </section>
+
+    <section class="split-section" id="mainSection">
+        <div class="column">
+            <h2>Services</h2>
+            <div class="card-container">
+                <a href="detail.html?id=web-design" class="card">
+                <img src="https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg" alt="Web Design">
+                <h3>Web Design</h3>
+                <p>$99</p>
+            </a>
+<a href="detail.html?id=seo-optimization" class="card">
+                <img src="https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg" alt="SEO Optimization">
+                <h3>SEO Optimization</h3>
+                <p>$149</p>
+            </a>
+            </div>
+            <a href="services.html" class="more-btn">More</a>
+        </div>
+
+        <div class="column">
+            <h2>Products</h2>
+            <div class="card-container">
+                <a href="detail.html?id=luxury-watch" class="card">
+                <img src="https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg" alt="Luxury Watch">
+                <h3>Luxury Watch</h3>
+                <p>$199</p>
+            </a>
+<a href="detail.html?id=leather-bag" class="card">
+                <img src="https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg" alt="Leather Bag">
+                <h3>Leather Bag</h3>
+                <p>$249</p>
+            </a>
+            </div>
+            <a href="products.html" class="more-btn">More</a>
+        </div>
+
+        <div class="column about-column" id="aboutColumn">
+            <h2>About Us</h2>
+            <p>Welcome to LuxeStore, where luxury meets modern design. Bla-bla, some more introduction. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+                <br><br>Download the app for a better experience, enjoy exclusive offers and seamless shopping on the go. <br><br> Have a nice Shopping!</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 LuxeStore. All rights reserved.</p>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+function toggleAbout() {
+    document.getElementById("aboutColumn").classList.toggle("show");
+}
+</script>
+</body>
+</html>

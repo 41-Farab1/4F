@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Detail - LuxeStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        LUXESTORE
+        <span id="aboutToggle" onclick="toggleAbout()">About Us</span>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="javascript:void(0)" id="cartToggle" onclick="toggleCart()">Carts (<span id="cartCount">0</span>)</a>
+    </nav>
+</header>
+
+<div id="cartOverlay" class="cart-overlay hidden">
+    <div class="cart-box">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+            <div class="cart-actions">
+                <button class="cart-clear" onclick="clearCart()">Clear Cart</button>
+                <a href="buy.html" class="cart-buy-btn">Buy</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section class="page-section">
+        <a href="javascript:history.back()" class="back-link">&larr; Back</a>
+        <div id="detailContent" class="detail-layout"></div>
+        <div id="toast" class="toast"></div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 LuxeStore. All rights reserved.</p>
+</footer>
+<script src="cart.js"></script>
+<script>
+var items = [{"id": "luxury-watch", "image": "https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg", "title": "Luxury Watch", "price": "$199", "desc": "A premium handcrafted timepiece with Swiss movement, sapphire crystal glass, and genuine leather strap.", "cat": "product"}, {"id": "leather-bag", "image": "https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg", "title": "Leather Bag", "price": "$249", "desc": "Handmade Italian leather bag with gold-plated hardware. Spacious interior with multiple compartments.", "cat": "product"}, {"id": "gold-ring", "image": "https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg", "title": "Gold Ring", "price": "$349", "desc": "18K gold ring with minimalist design. Hypoallergenic and tarnish-resistant. Comes in a premium gift box.", "cat": "product"}, {"id": "silk-scarf", "image": "https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg", "title": "Silk Scarf", "price": "$89", "desc": "100% pure mulberry silk scarf with hand-rolled edges. Lightweight and versatile.", "cat": "product"}, {"id": "diamond-earrings", "image": "https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg", "title": "Diamond Earrings", "price": "$499", "desc": "Brilliant-cut diamond earrings set in 14K white gold. GIA certified.", "cat": "product"}, {"id": "perfume-collection", "image": "https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg", "title": "Perfume Collection", "price": "$159", "desc": "A curated set of three signature fragrances. Notes of oud, amber, and vanilla.", "cat": "product"}, {"id": "cashmere-sweater", "image": "https://i.pinimg.com/1200x/8c/b5/25/8cb52536e0f967518617cc9fbb207c9b.jpg", "title": "Cashmere Sweater", "price": "$279", "desc": "Ultra-soft Mongolian cashmere sweater. Lightweight yet warm.", "cat": "product"}, {"id": "sunglasses", "image": "https://i.pinimg.com/1200x/f9/fd/df/f9fddfaf38ffc58e61ada84f84b95e46.jpg", "title": "Designer Sunglasses", "price": "$189", "desc": "Polarized UV400 lenses in a titanium frame. Italian craftsmanship.", "cat": "product"}, {"id": "web-design", "image": "https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg", "title": "Web Design", "price": "$99", "desc": "Professional, responsive website design tailored to your brand.", "cat": "service"}, {"id": "seo-optimization", "image": "https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg", "title": "SEO Optimization", "price": "$149", "desc": "Boost your search engine rankings with comprehensive SEO audit and optimization.", "cat": "service"}, {"id": "branding", "image": "https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg", "title": "Branding", "price": "$199", "desc": "Complete brand identity package including logo, color palette, and guidelines.", "cat": "service"}, {"id": "social-media-marketing", "image": "https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg", "title": "Social Media Marketing", "price": "$129", "desc": "Strategic social media management across all platforms.", "cat": "service"}, {"id": "content-writing", "image": "https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg", "title": "Content Writing", "price": "$79", "desc": "High-quality copywriting for websites, blogs, and marketing materials.", "cat": "service"}, {"id": "app-development", "image": "https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg", "title": "App Development", "price": "$499", "desc": "Custom mobile app development for iOS and Android.", "cat": "service"}, {"id": "photography", "image": "https://i.pinimg.com/1200x/ee/85/44/ee85444fa4b1453c854a919992ac4422.jpg", "title": "Photography", "price": "$179", "desc": "Professional product and lifestyle photography. High-resolution images.", "cat": "service"}, {"id": "video-production", "image": "https://i.pinimg.com/1200x/4c/33/40/4c334065baadd0e8e69d97e0842fd9f4.jpg", "title": "Video Production", "price": "$299", "desc": "Cinematic video production for ads, social media, and brand storytelling.", "cat": "service"}];
+
+var params = new URLSearchParams(window.location.search);
+var id = params.get("id");
+var item = items.find(function(i) { return i.id === id; });
+var container = document.getElementById("detailContent");
+
+if (!item) {
+    container.innerHTML = '<div class="not-found"><h2>Item Not Found</h2><a href="index.html">Back to Home</a></div>';
+} else {
+    document.title = item.title + " - LuxeStore";
+    var btnText = "Add to Cart";
+    container.innerHTML = '<img src="' + item.image + '" alt="' + item.title + '">' +
+        '<div class="detail-info">' +
+        '<span class="detail-category">' + item.cat.toUpperCase() + '</span>' +
+        '<h1>' + item.title + '</h1>' +
+        '<p class="detail-price">' + item.price + '</p>' +
+        '<p class="detail-desc">' + item.desc + '</p>' +
+        '<button onclick="handleBuy()">' + btnText + '</button>' +
+        '</div>';
+}
+
+function handleBuy() {
+    addToCart(item);
+}
+
+function showToast(text) {
+    var t = document.getElementById("toast");
+    t.textContent = text;
+    t.className = "toast show";
+    setTimeout(function() { t.className = "toast"; }, 3000);
+}
+</script>
+</body>
+</html>

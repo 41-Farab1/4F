@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy - LuxeStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        LUXESTORE
+        <span id="aboutToggle" onclick="toggleAbout()">About Us</span>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="javascript:void(0)" id="cartToggle" onclick="toggleCart()">Carts (<span id="cartCount">0</span>)</a>
+    </nav>
+</header>
+
+<div id="cartOverlay" class="cart-overlay hidden">
+    <div class="cart-box">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+            <div class="cart-actions">
+                <button class="cart-clear" onclick="clearCart()">Clear Cart</button>
+                <a href="buy.html" class="cart-buy-btn">Buy</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section class="page-section">
+        <h1 class="page-title">Checkout</h1>
+        <form class="checkout-form" onsubmit="handlePurchase(event)">
+            <div class="form-group">
+                <label>Address</label>
+                <textarea id="address" placeholder="Enter your full address" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            </div>
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select payment method</option>
+                    <option value="credit-card">Credit Card</option>
+                    <option value="debit-card">Debit Card</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="bank-transfer">Bank Transfer</option>
+                </select>
+            </div>
+            <div class="checkout-actions">
+                <button type="button" class="cancel-btn" onclick="cancelPayment()">Cancel Payment</button>
+                <button type="submit" class="purchase-btn" id="purchaseBtn">Purchase</button>
+            </div>
+        </form>
+        <div id="toast" class="toast"></div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 LuxeStore. All rights reserved.</p>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+function handlePurchase(e) {
+    e.preventDefault();
+    var address = document.getElementById("address").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var payment = document.getElementById("paymentMethod").value;
+    if (!address || !phone || !payment) {
+        showToast("Please fill in all fields.", true);
+        return;
+    }
+    // Simulate purchase
+    showToast("Purchase successful! Thank you for shopping with us.");
+    // Clear cart after purchase
+    clearCart();
+    // Redirect to home after a delay
+    setTimeout(function() {
+        window.location.href = "index.html";
+    }, 3000);
+}
+
+function cancelPayment() {
+    window.location.href = "index.html";
+}
+
+function showToast(text, isError) {
+    var t = document.getElementById("toast");
+    t.textContent = text;
+    t.className = "toast show" + (isError ? " error" : "");
+    setTimeout(function() { t.className = "toast"; }, 3000);
+}
+</script>
+</body>
+</html>
